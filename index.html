@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আপা আসতেছে 😂</title>
+<style>
+  body {
+    background: url('bg.png') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    color: white;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+  }
+  .warning {
+    text-align: center;
+    margin-top: 60px;
+    padding: 0 20px;
+  }
+  .warning h1 {
+    font-size: 40px;
+    background: yellow;
+    color: red;
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin: 0;
+  }
+  .timer {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 40px 20px;
+    flex-wrap: wrap;
+  }
+  .box {
+    background: red;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 90px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+  .box h2 {
+    font-size: 36px;
+    margin: 0;
+  }
+  .box p {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+  }
+  h2.finished {
+    font-size: 32px;
+    text-align: center;
+  }
+  .email-section {
+    text-align: center;
+    margin-top: 30px;
+  }
+  .copy-btn {
+    background: #00c853;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 10px;
+  }
+  .copy-btn:active {
+    background: #00a844;
+  }
+</style>
+</head>
+<body>
+
+  <div class="warning">
+    <h1>আপা is coming 😂 তাই post তারাতারি delete করো। কিন্তু দুলাভাইও coming 😂</h1>
+  </div>
+
+  <div class="timer" id="timerBox">
+    <div class="box"><h2 id="days">00</h2><p>দিন</p></div>
+    <div class="box"><h2 id="hours">00</h2><p>ঘন্টা</p></div>
+    <div class="box"><h2 id="mins">00</h2><p>মিনিট</p></div>
+    <div class="box"><h2 id="secs">00</h2><p>সেকেন্ড</p></div>
+  </div>
+
+  <h1 style="text-align:center;">another: Sajjad</h1>
+
+  <div class="email-section">
+    <p>📧 আপনার মতামত পাঠান 📧</p>
+    <span id="myEmail">sajjadhoosen979@gmail.com</span>
+    <button class="copy-btn" onclick="copyEmail()">কপি করুন</button>
+  </div>
+
+<script>
+  // এখানে তোমার তারিখ বসাবা
+  const targetDate = new Date("Dec 16, 2026 00:00:00").getTime();
+
+  const timer = setInterval(function() {
+    let now = new Date().getTime();
+    let gap = targetDate - now;
+
+    let day = 1000 * 60 * 60 * 24;
+    let hour = 1000 * 60 * 60;
+    let min = 1000 * 60;
+    let sec = 1000;
+
+    document.getElementById("days").innerText = String(Math.floor(gap / day)).padStart(2,'0');
+    document.getElementById("hours").innerText = String(Math.floor((gap % day) / hour)).padStart(2,'0');
+    document.getElementById("mins").innerText = String(Math.floor((gap % hour) / min)).padStart(2,'0');
+    document.getElementById("secs").innerText = String(Math.floor((gap % min) / sec)).padStart(2,'0');
+
+    if(gap < 0){
+      clearInterval(timer);
+      document.getElementById("timerBox").innerHTML = "<h2 class='finished'>আপা আসতেছে 😂 ................</h2>";
+    }
+  }, 1000);
+
+  // ইমেইল কপি করার function
+  function copyEmail() {
+    const email = document.getElementById("myEmail").innerText;
+    navigator.clipboard.writeText(email);
+    alert("ইমেইল কপি হয়েছে: " + email);
+  }
+</script>
+
+</body>
+</html>
